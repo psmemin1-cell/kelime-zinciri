@@ -27,7 +27,7 @@ Türkçe, tek oyunculu, internetsiz çalışan kelime tahmin oyunu. Her tur **9 
 adb install -r release/kelime-zinciri-v1.0.0.apk
 ```
 
-APK, `arm64-v8a` ve `armeabi-v7a` işlemcili telefonlar içindir (son 10 yılın Android telefonlarının tamamı).
+APK 43 MB, `arm64-v8a` ve `armeabi-v7a` işlemcili telefonlar içindir (son 10 yılın Android telefonlarının tamamı).
 Debug anahtarıyla imzalıdır: telefona kurulur, Play Store'a yüklenemez.
 
 APK'yı GitHub Actions (`.github/workflows/kelime-zinciri-android.yml`) her kod değişikliğinde yeniden derler,
