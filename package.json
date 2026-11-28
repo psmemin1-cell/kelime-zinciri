@@ -39,7 +39,7 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
+    "android": "expo run:android",
     "web": "expo start --web",
     "words": "tsx scripts/build-wordlists.ts",
     "test": "vitest run",
