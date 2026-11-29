@@ -36,3 +36,12 @@ Prompt'ta karşılığı olmayan veya ortam nedeniyle değişen her karar, tek s
 - **Yasak çağrılar:** ESLint `no-restricted-properties` (toUpperCase/toLowerCase/toLocale*/localeCompare) ve `TextInput` importu yasak; ayrıca `tests/source-scan.test.ts` aynı şeyi grep ile doğruluyor.
 - **APK boyutu 43 MB (30 MB üstü):** kelime listeleri değil, iki ABI için yerel kütüphaneler belirleyici: `libreactnative.so` (7,0 + 5,0 MB), `libhermesvm.so` (2,7 + 1,9 MB), `libreanimated.so` ve worklets; `classes.dex` 5,4 MB, JS paketi 3,3 MB (listeler dahil). Liste sıkıştırmaya ölçüm sonucu gerek görülmedi. Yalnız `arm64-v8a` derlemek ~25 MB'a indirir; eski 32 bit telefonları dışlamamak için yapılmadı.
 - **Manifestte görünen `DUMP` ve `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`** izin istemi değildir: ilki androidx profileinstaller alıcısını koruyan izin, ikincisi androidx.core'un uygulamanın kendisi için tanımladığı imza izni.
+
+## 1.1.0
+
+- **Tahmin hakkı her uzunlukta 6** (kullanıcı isteği; prompt'taki "hak = harf sayısı" kuralının yerine). Puan formülü aynı, kalan hak artık 6'dan sayılır. Eski kayıtlardaki bitmiş kelimeler olduğu gibi kalır.
+- **Klavye:** ↵ alt satırın sol ucunda (vurgu renginde), ⌫ sağ ucunda; ikisi arasında 8 harf var.
+- **Kullanılmış harf:** kelimede olmayan harfin tuşu zemine karışan soluk renge döner, harfin üstü çizilir ve kesik çerçeve alır. Bu bilerek düşük kontrastlı (devre dışı tuş görünümü); harf hâlâ okunur ve basılabilir.
+- **Ayarlardan "Kelime listesi" bölümü kaldırıldı:** güncelleme açılışta ve uygulama öne her geldiğinde, en fazla günde bir kez, sessizce yapılır. Ayarların altında yalnızca sürüm bilgisi yazar.
+- **Yayın yeri:** `npm run words`, `online/wordlist/` altına manifest ve listeleri yazar; içerik değişince sürüm otomatik artar. Varsayılan adres bu deponun `main` dalındaki raw dosyaları. Depo gizli olduğu sürece bu adres uygulamaya kapalı, güncelleme sessizce atlanır.
+- **Eski APK kaldırıldı:** `release/` klasöründe yalnızca güncel sürüm durur (eski APK git geçmişinde). Aynı debug anahtarıyla imzalandığı için 1.1.0, 1.0.0'ın üstüne veriler silinmeden kurulur.

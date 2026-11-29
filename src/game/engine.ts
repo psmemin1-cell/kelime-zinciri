@@ -6,9 +6,11 @@ import type { Len, Mark, Mode, Run, RunKind, WordState } from './types';
 export const ROUND_LENGTHS: readonly Len[] = [4, 4, 4, 5, 5, 5, 6, 6, 6];
 export const ROUND_SIZE = ROUND_LENGTHS.length;
 
-/** Tahmin hakkı = harf sayısı. */
-export function maxGuesses(length: Len): number {
-  return length;
+/** Her kelime için tahmin hakkı (4, 5 ve 6 harfte aynı). */
+export const MAX_GUESSES = 6;
+
+export function maxGuesses(_length: Len): number {
+  return MAX_GUESSES;
 }
 
 /**

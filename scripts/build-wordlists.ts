@@ -26,6 +26,12 @@ export const MAX_INFINITIVE_RATIO = 0.15;
 /** Kabul havuzu bir uzunlukta bunun altına düşerse betik hata verir. */
 export const MIN_ALLOWED_PER_LENGTH = 500;
 export const LENGTHS = [4, 5, 6] as const;
+/**
+ * Uygulamanın arka planda indireceği listelerin yayın adresi. `online/wordlist/` klasörü
+ * bu adreste herkese açık sunulmalı (bkz. README, "Kelime listesi güncellemesi").
+ */
+export const PUBLISH_BASE_URL =
+  'https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist';
 
 const SOURCES = {
   dict: {
@@ -41,6 +47,7 @@ const SOURCES = {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC_DIR = join(ROOT, 'scripts', 'sources');
 const OUT_DIR = join(ROOT, 'assets', 'words');
+const ONLINE_DIR = join(ROOT, 'online', 'wordlist');
 
 type Pools = Record<string, string[]>;
 
@@ -220,8 +227,40 @@ async function main() {
   console.log(`\nBlocklist cevaptan düşürdü (${r.blockedAnswers.length}): ${r.blockedAnswers.join(', ') || '—'}`);
   console.log(`Blocklist kabulden düşürdü (${r.blockedAllowed.length}): ${r.blockedAllowed.join(', ') || '—'}`);
   const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
-  console.log(`\nsha256 answers.json: ${sha(answersJson)}`);
-  console.log(`sha256 allowed.json: ${sha(allowedJson)}`);
+  const shaAnswers = sha(answersJson);
+  const shaAllowed = sha(allowedJson);
+  console.log(`\nsha256 answers.json: ${shaAnswers}`);
+  console.log(`sha256 allowed.json: ${shaAllowed}`);
+
+  // Sürüm: içerik değiştiyse bir artar. Gömülü ve yayınlanan liste aynı sürüm numarasını taşır.
+  const versionPath = join(OUT_DIR, 'version.json');
+  const prev = JSON.parse(readFileSync(versionPath, 'utf8')) as {
+    version: number;
+    updatedAt: string;
+    sha256?: { answers: string; allowed: string };
+  };
+  let { version, updatedAt } = prev;
+  const changed = !prev.sha256 || prev.sha256.answers !== shaAnswers || prev.sha256.allowed !== shaAllowed;
+  if (changed && prev.sha256) {
+    version += 1;
+    const d = new Date();
+    updatedAt = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  const sha256 = { answers: shaAnswers, allowed: shaAllowed };
+  writeFileSync(versionPath, JSON.stringify({ version, updatedAt, sha256 }, null, 2) + '\n');
+  mkdirSync(ONLINE_DIR, { recursive: true });
+  writeFileSync(join(ONLINE_DIR, 'answers.json'), answersJson);
+  writeFileSync(join(ONLINE_DIR, 'allowed.json'), allowedJson);
+  const manifest = {
+    version,
+    updatedAt,
+    answersUrl: `${PUBLISH_BASE_URL}/answers.json`,
+    allowedUrl: `${PUBLISH_BASE_URL}/allowed.json`,
+    sha256,
+  };
+  writeFileSync(join(ONLINE_DIR, 'version.json'), JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`Liste sürümü: ${version} (${updatedAt})${changed && prev.sha256 ? ' — içerik değişti, sürüm artırıldı' : ''}`);
+  console.log(`Yayın dosyaları: online/wordlist/ → ${PUBLISH_BASE_URL}`);
   console.log(`Boyut: answers ${(answersJson.length / 1024).toFixed(0)} KB, allowed ${(allowedJson.length / 1024).toFixed(0)} KB`);
 }
 

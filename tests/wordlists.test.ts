@@ -12,6 +12,8 @@ import {
   parseFrequencies,
 } from '../scripts/build-wordlists';
 import type { Len } from '../src/game/types';
+import { sha256Hex } from '../src/words/sha256';
+import { parseManifest, validateRemoteWordlist } from '../src/words/validate';
 import { isTrWord, TR_ALPHABET } from '../src/words/normalize';
 import { ALLOWED, ANSWERS } from './helpers';
 
@@ -100,5 +102,26 @@ describe('liste betiği filtreleri', () => {
   });
   it('kabul havuzu 500 altına düşerse hata', () => {
     expect(() => buildPools(dict, freq, '')).toThrow(/kabul havuzu çok küçük/);
+  });
+});
+
+describe('yayınlanan liste (online/wordlist)', () => {
+  const dir = join(__dirname, '../online/wordlist');
+  const manifest = JSON.parse(readFileSync(join(dir, 'version.json'), 'utf8'));
+  const embedded = JSON.parse(readFileSync(join(__dirname, '../assets/words/version.json'), 'utf8'));
+  it('gömülü listeyle aynı sürüm ve sha256', () => {
+    expect(manifest.version).toBe(embedded.version);
+    expect(manifest.sha256).toEqual(embedded.sha256);
+    expect(sha256Hex(readFileSync(join(dir, 'answers.json'), 'utf8'))).toBe(manifest.sha256.answers);
+    expect(sha256Hex(readFileSync(join(dir, 'allowed.json'), 'utf8'))).toBe(manifest.sha256.allowed);
+  });
+  it('uygulamanın doğrulayıcısından geçer', () => {
+    const r = validateRemoteWordlist(
+      parseManifest(JSON.stringify(manifest)).ok ? manifest : null,
+      readFileSync(join(dir, 'answers.json'), 'utf8'),
+      readFileSync(join(dir, 'allowed.json'), 'utf8'),
+    );
+    expect(r.ok).toBe(true);
+    expect(manifest.answersUrl).toMatch(/^https:\/\//);
   });
 });

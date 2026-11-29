@@ -68,7 +68,7 @@ export default function Home() {
       <View style={styles.top}>
         <Logo />
         <Text style={[styles.tagline, { color: c.inkMuted }]}>
-          Her gün 9 kelime: 4, 5 ve 6 harfliden üçer tane. Tahmin hakkı harf sayısı kadar.
+          Her gün 9 kelime: 4, 5 ve 6 harfliden üçer tane. Her kelime için 6 tahmin hakkı.
         </Text>
       </View>
 

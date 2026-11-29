@@ -1,5 +1,5 @@
 /** Kayıt şeması: sürüm geçişleri ve bozuk kayıt ayıklama (saf fonksiyonlar). */
-import { ROUND_LENGTHS, ROUND_SIZE } from '../game/engine';
+import { MAX_GUESSES, ROUND_LENGTHS, ROUND_SIZE } from '../game/engine';
 import type { Mark, Mode, Run, WordState } from '../game/types';
 import { isTrWord } from '../words/normalize';
 
@@ -43,7 +43,7 @@ function sanitizeWord(raw: unknown, i: number): WordState | null {
   const length = ROUND_LENGTHS[i];
   if (w.length !== length || typeof w.answer !== 'string' || !isTrWord(w.answer, length)) return null;
   if (!Array.isArray(w.guesses) || !Array.isArray(w.marks) || w.guesses.length !== w.marks.length) return null;
-  if (w.guesses.length > length) return null;
+  if (w.guesses.length > MAX_GUESSES) return null;
   for (let g = 0; g < w.guesses.length; g++) {
     const guess = w.guesses[g];
     const marks = w.marks[g];

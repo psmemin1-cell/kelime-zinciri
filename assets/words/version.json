@@ -1,1 +1,8 @@
-{ "version": 1, "updatedAt": "2026-11-28" }
+{
+  "version": 1,
+  "updatedAt": "2026-11-28",
+  "sha256": {
+    "answers": "07a3ec3b7c37800ae9cf73d3754194d9589f8c34d05b27561fc2fbd8ab9e35d5",
+    "allowed": "c7b0dc4a2477905d3188cbf8e99be098d5497649d213d46b579e9e1d09a64030"
+  }
+}

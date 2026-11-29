@@ -36,9 +36,9 @@ describe('renklendirme', () => {
 });
 
 describe('tur yapısı', () => {
-  it('tahmin hakkı = harf sayısı: 4→4, 5→5, 6→6', () => {
-    expect(maxGuesses(4)).toBe(4);
-    expect(maxGuesses(5)).toBe(5);
+  it('tahmin hakkı her uzunlukta 6: 4→6, 5→6, 6→6', () => {
+    expect(maxGuesses(4)).toBe(6);
+    expect(maxGuesses(5)).toBe(6);
     expect(maxGuesses(6)).toBe(6);
   });
   it('9 kelime, 4→6 sıralı', () => {
@@ -65,20 +65,20 @@ describe('tahmin akışı', () => {
     const r = submitGuess(newRun(), 'ABLA', () => false);
     expect(r.kind).toBe('accepted');
   });
-  it('bulunan kelime puanlanır: ilk tahminde 4 harf = 10 + 3×5 = 25', () => {
+  it('bulunan kelime puanlanır: ilk tahminde 4 harf = 10 + 5×5 = 35', () => {
     const r = submitGuess(newRun(), 'ABLA', allowAll);
     if (r.kind !== 'accepted') throw new Error();
     expect(r.outcome).toBe('solved');
-    expect(r.run.words[0].points).toBe(25);
-    expect(r.run.totalPoints).toBe(25);
+    expect(r.run.words[0].points).toBe(35);
+    expect(r.run.totalPoints).toBe(35);
   });
   it('haklar bitince kelime kaçırılır, 0 puan, tur sürer', () => {
     let run = newRun();
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
       const r = submitGuess(run, 'ADAM', allowAll);
       if (r.kind !== 'accepted') throw new Error();
       run = r.run;
-      expect(r.outcome).toBe(i === 3 ? 'missed' : 'continue');
+      expect(r.outcome).toBe(i === 5 ? 'missed' : 'continue');
     }
     expect(run.words[0].status).toBe('missed');
     expect(run.words[0].points).toBe(0);
@@ -89,8 +89,7 @@ describe('tahmin akışı', () => {
   it('hepsi kaçırılsa bile tur 9. kelimede biter', () => {
     let run = newRun();
     for (let w = 0; w < 9; w++) {
-      const len = run.words[w].length;
-      for (let g = 0; g < len; g++) {
+      for (let g = 0; g < 6; g++) {
         const t = timeoutGuess(run);
         if (!t) throw new Error();
         run = t.run;
@@ -111,13 +110,13 @@ describe('tahmin akışı', () => {
   it('süreli modda kalan saniye puana eklenir ve uzunluk çarpanı uygulanır', () => {
     let run = newRun('relaxed');
     for (let i = 0; i < 3; i++) {
-      for (let g = 0; g < 4; g++) run = timeoutGuess(run)!.run;
+      for (let g = 0; g < 6; g++) run = timeoutGuess(run)!.run;
       run = advance(run, 1);
     }
     const r = submitGuess(run, 'BADEM', allowAll, 20.7);
     if (r.kind !== 'accepted') throw new Error();
-    // (10 + 4×5 + 20) × 1.25 = 62.5 → 63
-    expect(r.run.words[3].points).toBe(63);
+    // (10 + 5×5 + 20) × 1.25 = 68.75 → 69
+    expect(r.run.words[3].points).toBe(69);
     expect(r.run.words[3].secondsLeftOnSolve).toBe(20);
   });
 });

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28",
+  "answersUrl": "https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist/answers.json",
+  "allowedUrl": "https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist/allowed.json",
+  "sha256": {
+    "answers": "07a3ec3b7c37800ae9cf73d3754194d9589f8c34d05b27561fc2fbd8ab9e35d5",
+    "allowed": "c7b0dc4a2477905d3188cbf8e99be098d5497649d213d46b579e9e1d09a64030"
+  }
+}

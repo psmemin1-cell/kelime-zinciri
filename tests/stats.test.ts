@@ -13,7 +13,7 @@ function finishedRun(date: string, kind: Run['kind'] = 'daily', mode: Run['mode'
   for (let i = 0; i < 9; i++) {
     const w = run.words[i];
     const guess = i === 2 ? w.answer.replace(/./g, 'Z') : w.answer;
-    for (let g = 0; g < (i === 2 ? w.length : 1); g++) {
+    for (let g = 0; g < (i === 2 ? 6 : 1); g++) {
       const r = submitGuess(run, guess, () => true);
       if (r.kind !== 'accepted') throw new Error(r.kind);
       run = r.run;

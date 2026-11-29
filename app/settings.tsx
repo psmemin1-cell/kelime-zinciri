@@ -1,5 +1,5 @@
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { displayDate } from '../src/game/dailySeed';
@@ -8,8 +8,10 @@ import type { Mode } from '../src/game/types';
 import { useGameStore } from '../src/store/useGameStore';
 import { useSettingsStore, type ThemePref } from '../src/store/useSettingsStore';
 import { useColors } from '../src/theme/useColors';
+
 import { Button } from '../src/ui/Button';
 
+const APP_VERSION = Constants.expoConfig?.version ?? '';
 const MODES: Mode[] = ['untimed', 'relaxed', 'hard'];
 const THEMES: { value: ThemePref; label: string }[] = [
   { value: 'system', label: 'Sistemi izle' },
@@ -20,15 +22,6 @@ const THEMES: { value: ThemePref; label: string }[] = [
 const modeHint = (m: Mode) =>
   m === 'untimed' ? 'Sayaç yok' : `Tahmin başına ${[4, 5, 6].map((l) => secondsPerGuess(m, l as 4)).join(' / ')} sn (4/5/6 harf)`;
 
-const CHECK_TEXT: Record<string, string> = {
-  disabled: 'Çevrim içi güncelleme kapalı.',
-  'too-soon': 'Bugün zaten kontrol edildi.',
-  offline: 'İnternete ulaşılamadı.',
-  'up-to-date': 'Kelime listesi güncel.',
-  rejected: 'İndirilen liste doğrulanamadı; mevcut liste korundu.',
-  updated: 'Yeni kelime listesi yüklendi.',
-  pending: 'Yeni liste indirildi; devam eden tur bitince uygulanacak.',
-};
 
 type Colors = ReturnType<typeof useColors>;
 
@@ -85,15 +78,6 @@ export default function SettingsScreen() {
   const s = useSettingsStore();
   const hasActiveRun = useGameStore((g) => g.hasActiveRun());
   const info = useGameStore((g) => g.wordlistInfo);
-  const [checkMsg, setCheckMsg] = useState<string | null>(null);
-  const [checking, setChecking] = useState(false);
-
-  const check = async () => {
-    setChecking(true);
-    const r = await useGameStore.getState().checkWordlist(true);
-    setChecking(false);
-    setCheckMsg(CHECK_TEXT[r] ?? null);
-  };
 
   const reset = () => {
     const doReset = async () => {
@@ -177,34 +161,12 @@ export default function SettingsScreen() {
         ))}
       </View>
 
-      <Text style={[styles.section, { color: c.ink }]}>Kelime listesi</Text>
-      <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
-        <Row
-          c={c}
-          title={`Kelime listesi: sürüm ${info.version} · ${displayDate(info.updatedAt)}`}
-          sub={
-            info.pending
-              ? 'Yeni sürüm indirildi, devam eden tur bitince uygulanacak.'
-              : info.online
-                ? 'Günde en fazla bir kez otomatik kontrol edilir.'
-                : 'Çevrim içi güncelleme kapalı; gömülü liste kullanılıyor.'
-          }
-          right={null}
-        />
-        <Button
-          title={checking ? 'Kontrol ediliyor…' : 'Şimdi kontrol et'}
-          onPress={check}
-          disabled={checking || !info.online}
-        />
-        {checkMsg && <Text style={[styles.note, { color: c.inkMuted }]}>{checkMsg}</Text>}
-      </View>
-
       <Text style={[styles.section, { color: c.ink }]}>Diğer</Text>
       <Button title="Lisanslar" onPress={() => router.push('/licenses')} />
       <Button title="Verileri sıfırla" variant="danger" onPress={reset} />
       <Text style={[styles.footer, { color: c.inkMuted }]}>
-        Kelime Zinciri 1.0.0 · Reklam, analitik ve hesap yoktur. İnternet yalnızca isteğe bağlı liste
-        güncellemesi ve “Anlamını gör” için kullanılır.
+        Kelime Zinciri {APP_VERSION} · Kelime listesi sürüm {info.version} ({displayDate(info.updatedAt)}).
+        Liste internet olduğunda arka planda kendiliğinden güncellenir. Reklam, analitik ve hesap yoktur.
       </Text>
     </ScrollView>
   );

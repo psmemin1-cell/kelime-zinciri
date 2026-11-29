@@ -23,6 +23,11 @@ export type Palette = {
   timerWarn: string;
   key: string;
   keyInk: string;
+  /** Tuşun alt gölgesi (basılabilir görünüm). */
+  keyEdge: string;
+  /** Kelimede olmadığı anlaşılan harf: tuş silikleşir, arka plana karışır. */
+  keyAbsent: string;
+  keyAbsentInk: string;
   tileEmpty: string;
   tileInk: string;
   toastBg: string;
@@ -70,8 +75,11 @@ const LIGHT: Omit<Palette, 'mark'> = {
   timerTrack: '#E2DACB',
   timerFill: '#123B3F',
   timerWarn: '#C62828',
-  key: '#E2DACB',
+  key: '#D9CFBD',
   keyInk: '#1C1A17',
+  keyEdge: '#B8AD99',
+  keyAbsent: '#EEE9E0',
+  keyAbsentInk: '#B5AEA2',
   tileEmpty: '#FFFDF8',
   tileInk: '#1C1A17',
   toastBg: '#1C1A17',
@@ -95,8 +103,11 @@ const DARK: Omit<Palette, 'mark'> = {
   timerTrack: '#2A3236',
   timerFill: '#7FC8BE',
   timerWarn: '#FF6B5E',
-  key: '#2C3438',
+  key: '#414B51',
   keyInk: '#F3EFE7',
+  keyEdge: '#2A3135',
+  keyAbsent: '#161A1C',
+  keyAbsentInk: '#4E565C',
   tileEmpty: '#151A1C',
   tileInk: '#F3EFE7',
   toastBg: '#F3EFE7',

@@ -5,11 +5,14 @@ import type { Mark } from '../game/types';
 import { haptic } from './haptics';
 import { Key } from './Key';
 
-/** Türkçe Q düzeni, q/w/x çıkarılmış: 10 + 11 + 8 harf = 29. */
+/**
+ * Türkçe Q düzeni, q/w/x çıkarılmış: 10 + 11 + 8 harf = 29.
+ * ↵ satırın sol ucunda, ⌫ sağ ucunda: yanlışlıkla birbirine basılmasın diye ayrı.
+ */
 export const KEY_ROWS: readonly (readonly string[])[] = [
   ['E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Ğ', 'Ü'],
   ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ş', 'İ'],
-  ['Z', 'C', 'V', 'B', 'N', 'M', 'Ö', 'Ç', 'BACK', 'ENTER'],
+  ['ENTER', 'Z', 'C', 'V', 'B', 'N', 'M', 'Ö', 'Ç', 'BACK'],
 ];
 
 /** En geniş satır 11 birim; ⌫ ve ↵ 1,5 birim. */

@@ -32,6 +32,8 @@ export default function RootLayout() {
       if (st === 'active') {
         void g.refreshToday();
         g.resume();
+        // Kelime listesi arka planda, sessizce güncellenir (en fazla günde bir kez).
+        void g.checkWordlist(false).catch(() => undefined);
       } else {
         g.pause();
       }

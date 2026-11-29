@@ -7,12 +7,14 @@ import type { ExpoConfig } from 'expo/config';
  *  - WORDLIST_VERSION_URL: `version.json` adresi (bkz. README, "Online güncelleme")
  */
 const DAILY_BASE_URL = process.env.KZ_DAILY_BASE_URL ?? '';
-const WORDLIST_VERSION_URL = process.env.KZ_WORDLIST_VERSION_URL ?? '';
+const WORDLIST_VERSION_URL =
+  process.env.KZ_WORDLIST_VERSION_URL ??
+  'https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist/version.json';
 
 const config: ExpoConfig = {
   name: 'Kelime Zinciri',
   slug: 'kelime-zinciri',
-  version: '1.0.0',
+  version: '1.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'kelimezinciri',
@@ -20,7 +22,7 @@ const config: ExpoConfig = {
   backgroundColor: '#F4EFE6',
   android: {
     package: 'com.psmemin1cell.kelimezinciri',
-    versionCode: 1,
+    versionCode: 2,
     adaptiveIcon: {
       backgroundColor: '#123B3F',
       foregroundImage: './assets/images/adaptive-icon.png',
