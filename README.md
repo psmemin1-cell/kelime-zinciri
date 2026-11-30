@@ -1,9 +1,9 @@
 # Kelime Zinciri
 
-**Hazır APK:** [`release/kelime-zinciri-v1.1.0.apk`](release/kelime-zinciri-v1.1.0.apk)
+**Hazır APK:** [`release/kelime-zinciri-v1.1.1.apk`](release/kelime-zinciri-v1.1.1.apk)
 
 ```bash
-adb install release/kelime-zinciri-v1.1.0.apk
+adb install release/kelime-zinciri-v1.1.1.apk
 ```
 
 Türkçe, tek oyunculu, internetsiz çalışan kelime tahmin oyunu. Her tur **9 kelimelik bir zincir**:
@@ -13,11 +13,11 @@ Türkçe, tek oyunculu, internetsiz çalışan kelime tahmin oyunu. Her tur **9 
 
 ## Telefona kurma
 
-1.1.0, 1.0.0'ın üstüne verileriniz silinmeden kurulur (aynı imza).
+Yeni sürümler eskisinin üstüne verileriniz silinmeden kurulur (aynı imza).
 
 **Bilgisayar olmadan:**
 
-1. `release/kelime-zinciri-v1.1.0.apk` dosyasını telefona gönderin (GitHub'da dosyayı açıp **Download**,
+1. `release/kelime-zinciri-v1.1.1.apk` dosyasını telefona gönderin (GitHub'da dosyayı açıp **Download**,
    ya da e-posta / Drive / USB kablo).
 2. Telefonda **Dosyalar** uygulamasında APK'ya dokunun.
 3. "Bilinmeyen uygulamaları yükle" izni sorulursa o uygulama (Dosyalar/Chrome) için izin verin.
@@ -26,13 +26,13 @@ Türkçe, tek oyunculu, internetsiz çalışan kelime tahmin oyunu. Her tur **9 
 **adb ile:** telefonda Geliştirici seçenekleri → USB hata ayıklama açık, kabloyla bağlayın:
 
 ```bash
-adb install -r release/kelime-zinciri-v1.1.0.apk
+adb install -r release/kelime-zinciri-v1.1.1.apk
 ```
 
 APK 43 MB, `arm64-v8a` ve `armeabi-v7a` işlemcili telefonlar içindir (son 10 yılın Android telefonlarının tamamı).
 Debug anahtarıyla imzalıdır: telefona kurulur, Play Store'a yüklenemez.
 
-APK'yı GitHub Actions (`.github/workflows/kelime-zinciri-android.yml`) her kod değişikliğinde yeniden derler,
+APK'yı GitHub Actions (`.github/workflows/android.yml`) `main`'deki her kod değişikliğinde yeniden derler,
 **kelime-zinciri-apk** artifact'ı olarak yükler ve 50 MB altındaysa bu klasöre commit'ler.
 
 ## Nasıl oynanır
@@ -104,10 +104,9 @@ Oyun internetsiz tam çalışır. İnternet olduğunda uygulama açılışta ve 
   `main` dalına alın.
 - Uygulama sha256'yı doğrular; tutmazsa veya tek satır bile geçersizse dosyanın tamamı reddedilir. Yarım tur varken
   yeni liste devreye alınmaz, tur bitince uygulanır.
-- Varsayılan adres `raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist/`.
-  **Bu adres yalnızca depo herkese açıksa çalışır.** Depo gizliyken istek sessizce başarısız olur ve gömülü liste
-  kullanılır. Başka bir yerde yayınlamak için `scripts/build-wordlists.ts` içindeki `PUBLISH_BASE_URL`'i ve
-  derlemede `KZ_WORDLIST_VERSION_URL`'i değiştirin.
+- Liste bu deponun `main` dalından okunur: `raw.githubusercontent.com/psmemin1-cell/kelime-zinciri/main/online/wordlist/`.
+  Depo herkese açık olduğu için ek bir sunucu gerekmez. Başka bir yerde yayınlamak için
+  `scripts/build-wordlists.ts` içindeki `PUBLISH_BASE_URL`'i ve derlemede `KZ_WORDLIST_VERSION_URL`'i değiştirin.
 - İsteğe bağlı günlük kelimeler: `KZ_DAILY_BASE_URL` verilirse `<url>/daily/YYYY-MM-DD.json` 2 sn denenir
   (biçim: `{ "date", "listVersion", "words": { "4": [3], "5": [3], "6": [3] } }`), olmazsa yerel seed kullanılır.
 

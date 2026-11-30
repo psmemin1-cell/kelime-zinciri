@@ -31,7 +31,7 @@ export const LENGTHS = [4, 5, 6] as const;
  * bu adreste herkese açık sunulmalı (bkz. README, "Kelime listesi güncellemesi").
  */
 export const PUBLISH_BASE_URL =
-  'https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist';
+  'https://raw.githubusercontent.com/psmemin1-cell/kelime-zinciri/main/online/wordlist';
 
 const SOURCES = {
   dict: {

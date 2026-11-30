@@ -9,12 +9,12 @@ import type { ExpoConfig } from 'expo/config';
 const DAILY_BASE_URL = process.env.KZ_DAILY_BASE_URL ?? '';
 const WORDLIST_VERSION_URL =
   process.env.KZ_WORDLIST_VERSION_URL ??
-  'https://raw.githubusercontent.com/psmemin1-cell/games/main/kelime-zinciri/online/wordlist/version.json';
+  'https://raw.githubusercontent.com/psmemin1-cell/kelime-zinciri/main/online/wordlist/version.json';
 
 const config: ExpoConfig = {
   name: 'Kelime Zinciri',
   slug: 'kelime-zinciri',
-  version: '1.1.0',
+  version: '1.1.1',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'kelimezinciri',
@@ -22,7 +22,7 @@ const config: ExpoConfig = {
   backgroundColor: '#F4EFE6',
   android: {
     package: 'com.psmemin1cell.kelimezinciri',
-    versionCode: 2,
+    versionCode: 3,
     adaptiveIcon: {
       backgroundColor: '#123B3F',
       foregroundImage: './assets/images/adaptive-icon.png',

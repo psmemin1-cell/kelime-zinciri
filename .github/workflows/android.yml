@@ -1,0 +1,77 @@
+name: android
+
+on:
+  push:
+    branches: [main]
+    # Yalnızca uygulamayı değiştiren dosyalar APK'yı yeniden üretir (belgeler değil),
+    # böylece depoya gereksiz APK commit'i düşmez.
+    paths:
+      - 'app/**'
+      - 'src/**'
+      - 'assets/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app.config.ts'
+      - '.github/workflows/android.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - run: npm run words
+      - name: Üretilen listeler depodakiyle aynı mı?
+        run: git diff --exit-code -- assets/words online
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npx eslint .
+      - run: npx expo prebuild -p android --clean --no-install
+        env: { CI: '1' }
+      - name: Release APK (debug imzalı)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: APK'yı adlandır ve ölç
+        id: apk
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          NAME=kelime-zinciri-v$VERSION.apk
+          cp android/app/build/outputs/apk/release/app-release.apk "$NAME"
+          BYTES=$(stat -c %s "$NAME")
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "bytes=$BYTES" >> "$GITHUB_OUTPUT"
+          echo "APK: $NAME $((BYTES / 1024 / 1024)) MB" | tee -a "$GITHUB_STEP_SUMMARY"
+          unzip -l "$NAME" | grep -E "lib/|assets/" | awk '{print $1, $4}' | sort -rn | head -15 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kelime-zinciri-apk
+          path: ${{ steps.apk.outputs.name }}
+          if-no-files-found: error
+      - name: APK'yı release/ klasörüne commit'le (50 MB altındaysa)
+        if: github.event_name != 'pull_request' && steps.apk.outputs.bytes < 52428800
+        run: |
+          mkdir -p release
+          cp "${{ steps.apk.outputs.name }}" "release/${{ steps.apk.outputs.name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "release/${{ steps.apk.outputs.name }}"
+          if git diff --cached --quiet; then echo "APK değişmedi"; exit 0; fi
+          git commit -m "release: ${{ steps.apk.outputs.name }} (CI, ${GITHUB_SHA::7}) [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

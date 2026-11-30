@@ -2,13 +2,12 @@
 
 Prompt'ta karşılığı olmayan veya ortam nedeniyle değişen her karar, tek satır.
 
-- **Depo yeri:** `psmemin1-cell/games` deposunda başka bir oyun var; proje bu deponun `kelime-zinciri/` alt klasöründe duruyor, CI iş akışı kökteki `.github/workflows/kelime-zinciri-android.yml`.
+- **Depo yeri:** proje önce `psmemin1-cell/games` deposunun `kelime-zinciri/` alt klasöründe geliştirildi, sonra geçmişiyle birlikte (git subtree split) bu ayrı, herkese açık depoya taşındı. CI iş akışı `.github/workflows/android.yml`.
 - **Expo SDK 58** (npm `latest`, 58.1.0), React Native 0.88, Reanimated 4.7 (+ react-native-worklets), yeni mimari açık.
 - **Rotalar kökte `app/`:** prompt'taki dosya yapısı izlendi (şablonun `src/app/` düzeni yerine).
 - **Paket adı:** `com.psmemin1cell.kelimezinciri` (GitHub kullanıcı adından, Android paket adı kurallarına uyacak şekilde tiresiz).
 - **APK'yı GitHub Actions üretiyor ve depoya geri commit'liyor:** bu çalışma ortamında Android SDK/NDK indirilemiyor (`dl.google.com` engelli) ve `expo.dev` erişilemez (EAS kullanılamaz). İş akışı APK'yı derler, artifact olarak yükler, 50 MB altındaysa `release/` içine commit'ler (`[skip ci]`).
-- **CI dalları:** iş akışı `main`'e ek olarak `ccr-*` geliştirme dallarında da çalışıyor, yalnızca uygulama dosyaları değişince (belgeler APK'yı yeniden üretmez, depo şişmez).
-- **Diğer oyunun iş akışı** (`android-apk.yml`) `kelime-zinciri/**` değişikliklerinde artık çalışmıyor (`paths-ignore`).
+- **CI:** iş akışı `main`'de, yalnızca uygulama dosyaları değişince çalışır (belgeler APK'yı yeniden üretmez, depo şişmez).
 - **ABI:** APK `arm64-v8a` + `armeabi-v7a` içerir (x86/x86_64 emülatör ABI'leri boyut için çıkarıldı). R8 küçültme ve kaynak küçültme açık.
 - **İmza:** CI'daki release APK, Expo şablonunun debug anahtarıyla imzalanır (prompt'ta izin verildiği gibi; Play Store'a yüklenemez). Gerçek yayın için `eas credentials` ile keystore üretilip yedeklenmeli.
 - **Gerekli "normal" izinler:** Manifestte INTERNET dışında `VIBRATE` (expo-haptics) ve `ACCESS_NETWORK_STATE` (expo-network, "internet yoksa Anlamını gör görünmez" için) kalıyor; ikisi de kurulumda otomatik verilen, kullanıcıya istem göstermeyen izinlerdir. Diğer varsayılan izinler `blockedPermissions` ile engellendi.
@@ -45,3 +44,7 @@ Prompt'ta karşılığı olmayan veya ortam nedeniyle değişen her karar, tek s
 - **Ayarlardan "Kelime listesi" bölümü kaldırıldı:** güncelleme açılışta ve uygulama öne her geldiğinde, en fazla günde bir kez, sessizce yapılır. Ayarların altında yalnızca sürüm bilgisi yazar.
 - **Yayın yeri:** `npm run words`, `online/wordlist/` altına manifest ve listeleri yazar; içerik değişince sürüm otomatik artar. Varsayılan adres bu deponun `main` dalındaki raw dosyaları. Depo gizli olduğu sürece bu adres uygulamaya kapalı, güncelleme sessizce atlanır.
 - **Eski APK kaldırıldı:** `release/` klasöründe yalnızca güncel sürüm durur (eski APK git geçmişinde). Aynı debug anahtarıyla imzalandığı için 1.1.0, 1.0.0'ın üstüne veriler silinmeden kurulur.
+
+## 1.1.1
+
+- **Ayrı depo:** otomatik liste güncellemesi artık bu herkese açık deponun `main` dalındaki `online/wordlist/` dosyalarını okuyor; önceki gizli depo adresi uygulamaya kapalıydı. Oyun kuralları 1.1.0 ile aynı.
